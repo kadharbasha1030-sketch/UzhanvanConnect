@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: uzhavanconnect
+    runtime: docker
+    plan: free
+    autoDeploy: false
+    healthCheckPath: /api/health
+    envVars:
+      - key: UZHAVAN_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: UZHAVAN_DB_PATH
+        value: /tmp/uzhavanconnect.db
+      - key: UZHAVAN_UPLOAD_DIR
+        value: /tmp/uploads
+      - key: PAYMENT_TEST_MODE_ONLY
+        value: "true"
+      - key: UZHAVAN_SECRET_KEY
+        generateValue: true
+      - key: UZHAVAN_PAYOUT_KEY
+        generateValue: true
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
